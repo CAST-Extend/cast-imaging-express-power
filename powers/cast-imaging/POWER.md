@@ -55,6 +55,13 @@ You should see a list of applications that have been scanned in your CAST Imagin
 ## Available Steering Files
 
 - **swe-playbook** — Complete SWE playbook: workflows for modernization, impact analysis, regression targeting, quality remediation, profiling, and portfolio governance
+- **functions-reference** — Full catalog of all text2graph functions organized by category with descriptions and discovery workflow
+- **schema-reference** — Graph schema reference: node labels, relationship types, properties, and Cypher patterns
+- **prompt-workflows** — Ready-to-use MCP prompt templates for impact analysis, migration assessment, quality investigation, security deep dive, and reporting
+- **reporting** — How to use download_url for report generation, data export, and the preview_limit/HARD_LIMIT system
+- **large-scope** — Strategies for analyzing large transactions/data graphs/services without edge explosion (reduce mode, progressive drill-down)
+- **coupling-topology** — Coupling topology analysis: dead code detection, tier separation, intersection profiles, and refactoring wave planning
+- **id-strategy** — When to use element_id vs AipId vs Name for identifying objects, with chaining patterns and function parameter reference
 
 ## MCP Server: talk-2-imaging
 
