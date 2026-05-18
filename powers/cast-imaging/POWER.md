@@ -30,11 +30,26 @@ The server operates through a "text2graph" function catalog — a library of pre
 
 ### Installation
 
-The CAST Imaging MCP server is a streamable HTTP server. You need the URL of your running instance.
+The CAST Imaging MCP server is a streamable HTTP server. You either need the URL of an existing running instance, or you can deploy one locally using Docker.
 
-**Step 1:** Ensure the CAST Imaging MCP server is running and accessible. Verify by checking that the endpoint responds (e.g., `http://localhost:8288/mcp/healthcheck`).
+**Option A — Connect to an existing server:**
 
-**Step 2:** The power's `mcp.json` is configured automatically when you install this power. You just need to update the URL placeholder with your actual server address.
+1. Ensure the CAST Imaging MCP server is running and accessible. Verify by checking that the endpoint responds (e.g., `http://localhost:8288/mcp/healthcheck`).
+2. The power's `mcp.json` is configured automatically when you install this power. Update the URL placeholder with your actual server address.
+
+**Option B — Deploy locally with Docker Compose:**
+
+If no server is available and you have Docker (or Podman) installed:
+
+1. Navigate to the power directory: `powers/cast-imaging/`
+2. Copy the environment template: `cp .env.template .env`
+3. Edit `.env` and set at minimum:
+   - `NEO4J_URI` — bolt URI of your CAST Imaging Neo4j database
+   - `NEO4J_PASSWORD` — Neo4j password
+4. Start the server: `docker compose up -d`
+5. Verify health: `curl http://localhost:8288/mcp/healthcheck`
+
+See the **server-setup** steering file for detailed deployment guidance and troubleshooting.
 
 ### Configuration
 
@@ -54,6 +69,7 @@ You should see a list of applications that have been scanned in your CAST Imagin
 
 ## Available Steering Files
 
+- **server-setup** — Docker Compose deployment guide: .env configuration, container startup, healthcheck verification, and troubleshooting (Neo4j connectivity, port conflicts, host networking)
 - **swe-playbook** — Complete SWE playbook: workflows for modernization, impact analysis, regression targeting, quality remediation, profiling, and portfolio governance
 - **functions-reference** — Full catalog of all text2graph functions organized by category with descriptions and discovery workflow
 - **schema-reference** — Graph schema reference: node labels, relationship types, properties, and Cypher patterns
@@ -169,6 +185,14 @@ Use the appropriate playbook workflow (impact analysis, modernization, quality h
 - For any code change, always produce both: a dependency impact list and a transaction/data-graph test list
 
 ## Troubleshooting
+
+### MCP Server Not Installed
+
+**Problem:** No CAST Imaging MCP server is available to connect to
+**Solutions:**
+1. Deploy locally using Docker Compose (see Installation Option B above)
+2. Read the **server-setup** steering file for step-by-step guidance
+3. Requires: Docker/Podman installed + a CAST Imaging Neo4j database accessible via bolt
 
 ### MCP Server Connection Issues
 
