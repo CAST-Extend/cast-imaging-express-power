@@ -3,7 +3,11 @@
     "talk-2-imaging": {
       "type": "http",
       "url": "http://localhost:8288/mcp",
-      "trust": true
+      "trust": true,
+      "headers": {
+        "x-api-key": "",
+        "x-api-domain": ""
+      }
     }
   }
 }

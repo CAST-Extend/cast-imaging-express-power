@@ -67,8 +67,22 @@ After configuration, verify the connection by asking Kiro:
 
 You should see a list of applications that have been scanned in your CAST Imaging instance.
 
+## Server Versions
+
+This power supports two versions of the CAST Imaging MCP server through a single `talk-2-imaging` configuration:
+
+| Version | Detection | Capabilities |
+|---------|-----------|--------------|
+| **Current (meta-tool)** | `run_text2graph_function` tool is present | Full 78+ function catalog, profiling, intersection analysis, Cypher fallback, dynamic views |
+| **Legacy (direct tools)** | `run_text2graph_function` is NOT present | Subset of operations via individual MCP tools, different parameter/response shapes |
+
+**Detection rule:** On activation, check if `run_text2graph_function` exists in the tool list. If yes → meta-tool mode. If no → legacy mode.
+
+Both versions connect through the same `talk-2-imaging` server entry in `mcp.json` — only the URL differs based on which server the user is running. See the **invocation-guide** steering file for the full tool mapping and translation rules.
+
 ## Available Steering Files
 
+- **invocation-guide** — Meta-tool vs legacy mode detection, complete tool mapping table, parameter translation rules, and graceful degradation guidance
 - **server-setup** — Docker Compose deployment guide: .env configuration, container startup, healthcheck verification, and troubleshooting (Neo4j connectivity, port conflicts, host networking)
 - **swe-playbook** — Complete SWE playbook: workflows for modernization, impact analysis, regression targeting, quality remediation, profiling, and portfolio governance
 - **functions-reference** — Full catalog of all text2graph functions organized by category with descriptions and discovery workflow
