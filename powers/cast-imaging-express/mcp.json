@@ -1,0 +1,24 @@
+{
+  "inputs": [
+    {
+      "id": "imaging-key",
+      "type": "promptString",
+      "description": "CAST Imaging Express API Key (get a trial at https://www.castsoftware.com/cast-imaging-trial)"
+    },
+    {
+      "id": "imaging-tenant",
+      "type": "promptString",
+      "description": "CAST Imaging Express Tenant ID (leave empty for default tenant)"
+    }
+  ],
+  "servers": {
+    "CASTImaging": {
+      "type": "http",
+      "url": "https://castimaging.io/imaging/mcp/",
+      "headers": {
+        "x-api-key": "${input:imaging-key}",
+        "x-tenant-id": "${input:imaging-tenant}"
+      }
+    }
+  }
+}
