@@ -1,3 +1,11 @@
+---
+name: "cast-imaging-express"
+displayName: "CAST Imaging Express"
+description: "Connect to a CAST Imaging Express MCP server to leverage structural intelligence about scanned codebases. Enables impact analysis, modernization assessment, quality hotspot investigation, and architecture governance using CAST Imaging Express's graph-based code knowledge."
+keywords: ["cast", "imaging", "structural", "transformation", "impact analysis", "reverse engineering"]
+author: "CAST Research Labs"
+---
+
 # CAST Imaging Express
 
 ## Overview
@@ -250,3 +258,8 @@ See `steering/compatibility.md` for full detection logic and warning templates.
 | `steering/object-navigation.md` | User asks to find, search, or explore specific code objects |
 | `steering/large-results.md` | Results are paginated or very large — need handling strategy |
 | `steering/tagging-views.md` | User asks to tag objects, create views, or attach notes |
+
+## License and support
+
+- [License](https://github.com/CAST-Extend/cast-imaging-express-power/blob/main/LICENSE)
+- [Support](https://help.castsoftware.com/hc/en-us)
